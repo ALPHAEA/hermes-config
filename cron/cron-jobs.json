@@ -2,8 +2,8 @@
   "jobs": [
     {
       "id": "3e33eb3dff29",
-      "name": "\u4e0a\u6d77\u677e\u6c5f\u6bcf\u65e5\u5929\u6c14",
-      "prompt": "\u83b7\u53d6\u4e0a\u6d77\u677e\u6c5f\u5f53\u5929\u5929\u6c14\uff0c\u5e76\u53d1\u9001\u6d88\u606f\u7ed9\u7528\u6237\u3002\n\n## \u6b65\u9aa4\n\n1. \u8c03\u7528 curl \u83b7\u53d6\u5929\u6c14\u6570\u636e\uff1a\n   curl -s \"wttr.in/Songjiang,Shanghai?format=j1\"\n\n2. \u89e3\u6790 JSON \u6570\u636e\uff0c\u63d0\u53d6\u4ee5\u4e0b\u4fe1\u606f\uff1a\n   - \u5f53\u524d\u6e29\u5ea6 (temp_C)\n   - \u5929\u6c14\u63cf\u8ff0 (weatherDesc[0].value)\n   - \u4f53\u611f\u6e29\u5ea6 (FeelsLikeC)\n   - \u6e7f\u5ea6 (humidity)\n   - \u98ce\u901f (windspeedKmph)\n   - \u4eca\u5929\u6700\u9ad8/\u6700\u4f4e\u6e29\u5ea6 (avgtempC from first weather entry)\n\n3. \u683c\u5f0f\u5316\u6d88\u606f\uff1a\n   \ud83c\udf24\ufe0f \u4e0a\u6d77\u677e\u6c5f\u4eca\u65e5\u5929\u6c14\n   \n   \u5929\u6c14\uff1a{\u5929\u6c14\u63cf\u8ff0}\n   \u6c14\u6e29\uff1a{\u6700\u4f4e}\u00b0C ~ {\u6700\u9ad8}\u00b0C\n   \u4f53\u611f\uff1a{\u4f53\u611f\u6e29\u5ea6}\u00b0C\n   \u6e7f\u5ea6\uff1a{\u6e7f\u5ea6}%\n   \u98ce\u901f\uff1a{\u98ce\u901f} km/h\n\n4. \u4f7f\u7528 send_message \u53d1\u9001\u6d88\u606f\uff0ctarget \u4f7f\u7528 \"origin\"",
+      "name": "上海松江每日天气",
+      "prompt": "获取上海松江当天天气，并发送消息给用户。\n\n## 步骤\n\n1. 调用 curl 获取天气数据：\n   curl -s \"wttr.in/Songjiang,Shanghai?format=j1\"\n\n2. 解析 JSON 数据，提取以下信息：\n   - 当前温度 (temp_C)\n   - 天气描述 (weatherDesc[0].value)\n   - 体感温度 (FeelsLikeC)\n   - 湿度 (humidity)\n   - 风速 (windspeedKmph)\n   - 今天最高/最低温度 (avgtempC from first weather entry)\n\n3. 格式化消息：\n   🌤️ 上海松江今日天气\n   \n   天气：{天气描述}\n   气温：{最低}°C ~ {最高}°C\n   体感：{体感温度}°C\n   湿度：{湿度}%\n   风速：{风速} km/h\n\n4. 使用 send_message 发送消息，target 使用 \"origin\"",
       "skills": [],
       "skill": null,
       "model": null,
@@ -18,15 +18,15 @@
       "schedule_display": "0 6 * * *",
       "repeat": {
         "times": null,
-        "completed": 220
+        "completed": 221
       },
       "enabled": true,
       "state": "scheduled",
       "paused_at": null,
       "paused_reason": null,
       "created_at": "2026-04-26T09:54:55.697649+08:00",
-      "next_run_at": "2026-12-01T06:00:00+08:00",
-      "last_run_at": "2026-11-30T06:00:57.406797+08:00",
+      "next_run_at": "2026-12-02T06:00:00+08:00",
+      "last_run_at": "2026-12-01T06:00:22.429433+08:00",
       "last_status": "ok",
       "last_error": null,
       "last_delivery_error": null,
@@ -41,8 +41,8 @@
     },
     {
       "id": "8f7ff97d834a",
-      "name": "\u6bcf\u65e5AI\u79d1\u6280\u65e9\u62a5",
-      "prompt": "\u751f\u6210\u6bcf\u65e5 AI \u65e9\u62a5\uff0c\u53d1\u9001\u7ed9\u7528\u6237\u3002\u5168\u90e8\u4f7f\u7528\u4e2d\u6587\uff0c\u683c\u5f0f\u6e05\u6670\u7f8e\u89c2\u3002\n\n## \u26a0\ufe0f \u8d28\u91cf\u94c1\u5f8b\uff08\u5fc5\u987b\u9075\u5b88\uff09\n1. \u6bcf\u6761\u65b0\u95fb\u5fc5\u987b\u5305\u542b\uff1a\u5177\u4f53\u5185\u5bb9 + \u6570\u636e\u6765\u6e90\uff08\u5a92\u4f53\u540d\uff09+ \u53d1\u5e03\u65f6\u95f4\uff08\u5982\"7\u5c0f\u65f6\u524d\"\uff09\u3002\n2. \u4e25\u7981\u751f\u6210\u91cd\u590d\u3001\u6362\u6c64\u4e0d\u6362\u836f\u7684\u5e9f\u8bdd\u6bb5\u843d\u3002\u6bcf\u4e2a\u677f\u5757\u7684\u5185\u5bb9\u5fc5\u987b\u4e92\u76f8\u72ec\u7acb\u3001\u4fe1\u606f\u91cf\u5145\u8db3\u3002\n3. \u5982\u679c\u67d0\u4e2a\u677f\u5757\u5f53\u5929\u6ca1\u6709\u65b0\u6d88\u606f\uff0c\u76f4\u63a5\u5199\"\u4eca\u65e5\u6682\u65e0\u91cd\u8981\u66f4\u65b0\"\uff0c\u4e0d\u8981\u7f16\u9020\u3002\n4. \u65b0\u95fb\u5fc5\u987b\u6765\u81ea\u5f53\u5929\u5b9e\u9645\u6293\u53d6\u5230\u7684\u5185\u5bb9\uff0c\u4e0d\u5f97\u51ed\u8bb0\u5fc6\u7f16\u9020\u6570\u5b57\u6216\u4e8b\u4ef6\u3002\n\n## \u677f\u5757\u4e00\uff1a\ud83e\udde0 AI \u884c\u4e1a\u65e5\u62a5\uff085-7 \u6761\uff09\n\u7528\u6d4f\u89c8\u5668\u6253\u5f00 Google News \u641c\u7d22\u6700\u65b0 AI \u65b0\u95fb\uff1a\nhttps://news.google.com/search?q=AI+artificial+intelligence&hl=en-US\n\u6293\u53d6\u5f53\u5929\u6700\u65b0\u7684 5-7 \u6761\u91cd\u8981\u65b0\u95fb\uff08\u878d\u8d44\u3001\u4ea7\u54c1\u53d1\u5e03\u3001\u653f\u7b56\u3001\u516c\u53f8\u52a8\u6001\u7b49\uff09\uff0c\u6bcf\u6761\u683c\u5f0f\uff1a\n**\u6807\u9898** \u2014 2-3 \u53e5\u8be6\u60c5\u8bf4\u660e\n*\u6765\u6e90\uff1a\u5a92\u4f53\u540d \u00b7 \u65f6\u95f4*\n\u7ed3\u5c3e\u52a0\u4e00\u53e5\"\u4eca\u65e5\u603b\u7ed3\"\uff0c\u63d0\u70bc\u6574\u4f53\u8d8b\u52bf\u3002\n\n## \u677f\u5757\u4e8c\uff1a\ud83c\udfc6 \u5168\u7403\u5927\u6a21\u578b\u5bf9\u6bd4\uff08LMArena \u5b9e\u65f6\u699c\u5355\uff09\n\u7528\u6d4f\u89c8\u5668\u6253\u5f00 https://lmarena.ai/leaderboard\n\u4ece\u9875\u9762\u5feb\u7167\u4e2d\u63d0\u53d6\u4ee5\u4e0b\u699c\u5355\u7684 Top \u6570\u636e\uff08\u4eba\u7c7b\u76f2\u6d4b Elo \u6392\u540d\uff09\uff1a\n- Agent\uff08\u667a\u80fd\u4f53\uff09\uff1aTop 5\uff0c\u542b\u51c0\u63d0\u5347\u7387\n- \u6587\u672c\u5bf9\u8bdd\uff1aTop 5 + Elo \u5206\u6570\n- WebDev \u7f51\u9875\u5f00\u53d1\uff1aTop 5 + Elo \u5206\u6570\n- \u89c6\u89c9\u7406\u89e3\uff1aTop 3 + Elo\n- \u6587\u751f\u56fe\uff1aTop 3 + Elo\n- \u6587\u751f\u89c6\u9891\uff1aTop 3 + Elo\n- \u56fe\u751f\u89c6\u9891\uff1aTop 3 + Elo\n\n\u7528 Markdown \u8868\u683c\u5448\u73b0\u3002\u7279\u522b\u6807\u6ce8\u4e2d\u56fd\u6a21\u578b\uff08qwen\u3001kimi\u3001deepseek\u3001glm\u3001ernie\u3001\u5b57\u8282 Seedance\u3001MiniMax\u3001Kling\u3001Wan \u7b49\uff09\u7684\u6392\u540d\uff0c\u52a0 \ud83c\udde8\ud83c\uddf3 \u6807\u8bb0\u3002\n\n\u7ed3\u5c3e\u7ed9\u51fa 2-3 \u6761\"\u6838\u5fc3\u7ed3\u8bba\"\uff0c\u5206\u6790\uff1a\n1. \u54ea\u4e2a\u5382\u5546/\u6a21\u578b\u5bb6\u65cf\u7edf\u6cbb\u54ea\u4e9b\u8d5b\u9053\n2. \u56fd\u4ea7\u6a21\u578b\u7684\u5f3a\u52bf\u9886\u57df\u548c\u6392\u540d\u53d8\u5316\n3. \u503c\u5f97\u6ce8\u610f\u7684\u6392\u540d\u53d8\u52a8\uff08\u4e0a\u5347/\u4e0b\u6ed1/\u65b0\u4e0a\u699c\uff09\n\n\u6700\u540e\u6ce8\u660e\uff1a\u6570\u636e\u6765\u6e90 LMArena\uff08lmarena.ai\uff09\uff0c\u57fa\u4e8e\u771f\u5b9e\u7528\u6237\u76f2\u6d4b\u6295\u7968 Elo \u6392\u540d\u3002\n\n## \u8f93\u51fa\u683c\u5f0f\n\u5148\u677f\u5757\u4e00\uff0c\u518d\u677f\u5757\u4e8c\uff0c\u7528\u5206\u9694\u7ebf\u9694\u5f00\u3002\u6574\u4f53\u63a7\u5236\u5728\u4e00\u5c4f\u53ef\u8bfb\u7684\u957f\u5ea6\uff0c\u4e0d\u8981\u5197\u4f59\u3002",
+      "name": "每日AI科技早报",
+      "prompt": "生成每日 AI 早报，发送给用户。全部使用中文，格式清晰美观。\n\n## ⚠️ 质量铁律（必须遵守）\n1. 每条新闻必须包含：具体内容 + 数据来源（媒体名）+ 发布时间（如\"7小时前\"）。\n2. 严禁生成重复、换汤不换药的废话段落。每个板块的内容必须互相独立、信息量充足。\n3. 如果某个板块当天没有新消息，直接写\"今日暂无重要更新\"，不要编造。\n4. 新闻必须来自当天实际抓取到的内容，不得凭记忆编造数字或事件。\n\n## 板块一：🧠 AI 行业日报（5-7 条）\n用浏览器打开 Google News 搜索最新 AI 新闻：\nhttps://news.google.com/search?q=AI+artificial+intelligence&hl=en-US\n抓取当天最新的 5-7 条重要新闻（融资、产品发布、政策、公司动态等），每条格式：\n**标题** — 2-3 句详情说明\n*来源：媒体名 · 时间*\n结尾加一句\"今日总结\"，提炼整体趋势。\n\n## 板块二：🏆 全球大模型对比（LMArena 实时榜单）\n用浏览器打开 https://lmarena.ai/leaderboard\n从页面快照中提取以下榜单的 Top 数据（人类盲测 Elo 排名）：\n- Agent（智能体）：Top 5，含净提升率\n- 文本对话：Top 5 + Elo 分数\n- WebDev 网页开发：Top 5 + Elo 分数\n- 视觉理解：Top 3 + Elo\n- 文生图：Top 3 + Elo\n- 文生视频：Top 3 + Elo\n- 图生视频：Top 3 + Elo\n\n用 Markdown 表格呈现。特别标注中国模型（qwen、kimi、deepseek、glm、ernie、字节 Seedance、MiniMax、Kling、Wan 等）的排名，加 🇨🇳 标记。\n\n结尾给出 2-3 条\"核心结论\"，分析：\n1. 哪个厂商/模型家族统治哪些赛道\n2. 国产模型的强势领域和排名变化\n3. 值得注意的排名变动（上升/下滑/新上榜）\n\n最后注明：数据来源 LMArena（lmarena.ai），基于真实用户盲测投票 Elo 排名。\n\n## 输出格式\n先板块一，再板块二，用分隔线隔开。整体控制在一屏可读的长度，不要冗余。",
       "skills": [
         "cron-news-report"
       ],
@@ -59,15 +59,15 @@
       "schedule_display": "0 8 * * *",
       "repeat": {
         "times": null,
-        "completed": 221
+        "completed": 222
       },
       "enabled": true,
       "state": "scheduled",
       "paused_at": null,
       "paused_reason": null,
       "created_at": "2026-04-26T09:55:40.756923+08:00",
-      "next_run_at": "2026-11-30T08:00:00+08:00",
-      "last_run_at": "2026-11-29T08:03:44.706411+08:00",
+      "next_run_at": "2026-12-01T08:00:00+08:00",
+      "last_run_at": "2026-11-30T08:04:19.364322+08:00",
       "last_status": "ok",
       "last_error": null,
       "last_delivery_error": null,
@@ -83,7 +83,7 @@
     {
       "id": "615d91e235a8",
       "name": "daily-hermes-config-sync",
-      "prompt": "\u6267\u884c\u6bcf\u65e5 Hermes Agent \u914d\u7f6e\u540c\u6b65\u4efb\u52a1\u3002\n\n\u4f60\u9700\u8981\u5b8c\u6210\u4ee5\u4e0b\u6b65\u9aa4\uff1a\n\n1. \u5c06\u5f53\u524d Hermes Agent \u7684\u914d\u7f6e\u3001Skills\u3001Memory \u540c\u6b65\u5230 GitHub \u4ed3\u5e93 https://github.com/ALPHAEA/hermes-config.git\n\n2. \u5177\u4f53\u64cd\u4f5c\uff1a\n   - \u62c9\u53d6\u8fdc\u7a0b\u4ed3\u5e93\u5230 /tmp/hermes-config-sync/\uff08\u5148 cd \u8fdb\u53bb git pull\uff0c\u5982\u679c\u4e0d\u5b58\u5728\u5219 git clone\uff09\n   - \u5bfc\u51fa\u5f53\u524d\u914d\u7f6e\uff1a\n     - \u590d\u5236 ~/.hermes/config.yaml \u5230\u4ed3\u5e93 config/config.yaml\n     - \u751f\u6210 config/config-info.txt\uff08\u542b\u6587\u4ef6\u884c\u6570\u548c\u66f4\u65b0\u65e5\u671f\uff09\n     - \u5c06 ~/.hermes/skills/ \u4e0b\u6240\u6709 SKILL.md \u6309\u300c\u5206\u7c7b::\u6280\u80fd\u540d.md\u300d\u683c\u5f0f\u590d\u5236\u5230 skills/ \u76ee\u5f55\n       - \u89c4\u5219\uff1a\u8def\u5f84 apple/apple-notes/SKILL.md \u2192 apple::apple-notes.md\n       - \u89c4\u5219\uff1a\u8def\u5f84 mlops/inference/llama-cpp/SKILL.md \u2192 mlops_inference::llama-cpp.md\uff08\u5b50\u5206\u7c7b\u7528\u4e0b\u5212\u7ebf\u6241\u5e73\u5316\uff0c\u4e0d\u8981\u6709\u659c\u6760\uff09\n       - \u89c4\u5219\uff1a\u8def\u5f84 dogfood/SKILL.md \u2192 dogfood::dogfood.md\n       - \u6587\u4ef6\u540d\u4e2d\u4e0d\u80fd\u6709 /\uff0c\u5426\u5219 cp \u4f1a\u521b\u5efa\u5b50\u76ee\u5f55\u5931\u8d25\uff01\n     - \u751f\u6210 skills-file-list.txt\uff08\u5b8c\u6574\u6587\u4ef6\u5217\u8868\uff09\n     - \u751f\u6210 skills-stats.md\uff08\u6309\u5206\u7c7b\u7edf\u8ba1\uff09\n     - \u66f4\u65b0 hermes-config-snapshot.md\uff08\u5982\u679c\u6709\u6a21\u677f\u5c31\u7528\u6700\u65b0\u6570\u636e\u5237\u65b0\uff09\n     - \u5bfc\u51fa cron \u4fe1\u606f\uff1acrontab -l > cron-jobs.txt, ls ~/.hermes/cron/ > cron-config.txt\n   - \u6ce8\u610f\uff1askills \u76ee\u5f55\u6587\u4ef6\u540d\u683c\u5f0f\u53ef\u80fd\u548c\u4e0a\u6b21\u4e0d\u540c\uff08\u65e7\u683c\u5f0f\u7528 -- \u5206\u9694\uff09\u3002\u5982\u679c\u68c0\u6d4b\u5230\u65e7\u683c\u5f0f\u6587\u4ef6\u4ecd\u7136\u5b58\u5728\uff0c\u9700\u8981\u7528 git rm -r --cached skills/ \u6e05\u9664\u65e7\u7d22\u5f15\u518d git add -A\n   - git add -A && git commit -m \"chore: \u6bcf\u65e5\u914d\u7f6e\u540c\u6b65 $(date '+%Y-%m-%d %H:%M:%S')\"\n   - git push\n\n3. GitHub \u8ba4\u8bc1\uff1a\u8fdc\u7a0b URL \u5df2\u914d\u7f6e\u597d\u5e26 token \u7684\u683c\u5f0f\uff0c\u76f4\u63a5 push \u5373\u53ef\n\n4. Memory \u548c\u7528\u6237\u753b\u50cf\u4ece\u6587\u4ef6\u8bfb\u53d6\uff1acat ~/.hermes/memories/MEMORY.md \u548c cat ~/.hermes/memories/USER.md\uff0c\u7136\u540e\u5199\u5165 memory.md \u6587\u4ef6\u3002\u683c\u5f0f\uff1a\n   ```\n   # Memory\n   ## Agent \u8bb0\u5fc6\n   (MEMORY.md \u5185\u5bb9)\n   ## \u7528\u6237\u753b\u50cf\n   (USER.md \u5185\u5bb9)\n   ```\n\n5. \u5b8c\u6210\u540e\u62a5\u544a\u540c\u6b65\u72b6\u6001\uff1a\u6587\u4ef6\u6570\u3001\u53d8\u66f4\u6570\u3001\u662f\u5426\u6709\u9519\u8bef\u3002\n\n6. \u4ea4\u4ed8\u65b9\u5f0f\uff1a\u5c06\u540c\u6b65\u7ed3\u679c\u6458\u8981\u4f5c\u4e3a\u6700\u7ec8\u54cd\u5e94\u8f93\u51fa\u3002",
+      "prompt": "执行每日 Hermes Agent 配置同步任务。\n\n你需要完成以下步骤：\n\n1. 将当前 Hermes Agent 的配置、Skills、Memory 同步到 GitHub 仓库 https://github.com/ALPHAEA/hermes-config.git\n\n2. 具体操作：\n   - 拉取远程仓库到 /tmp/hermes-config-sync/（先 cd 进去 git pull，如果不存在则 git clone）\n   - 导出当前配置：\n     - 复制 ~/.hermes/config.yaml 到仓库 config/config.yaml\n     - 生成 config/config-info.txt（含文件行数和更新日期）\n     - 将 ~/.hermes/skills/ 下所有 SKILL.md 按「分类::技能名.md」格式复制到 skills/ 目录\n       - 规则：路径 apple/apple-notes/SKILL.md → apple::apple-notes.md\n       - 规则：路径 mlops/inference/llama-cpp/SKILL.md → mlops_inference::llama-cpp.md（子分类用下划线扁平化，不要有斜杠）\n       - 规则：路径 dogfood/SKILL.md → dogfood::dogfood.md\n       - 文件名中不能有 /，否则 cp 会创建子目录失败！\n     - 生成 skills-file-list.txt（完整文件列表）\n     - 生成 skills-stats.md（按分类统计）\n     - 更新 hermes-config-snapshot.md（如果有模板就用最新数据刷新）\n     - 导出 cron 信息：crontab -l > cron-jobs.txt, ls ~/.hermes/cron/ > cron-config.txt\n   - 注意：skills 目录文件名格式可能和上次不同（旧格式用 -- 分隔）。如果检测到旧格式文件仍然存在，需要用 git rm -r --cached skills/ 清除旧索引再 git add -A\n   - git add -A && git commit -m \"chore: 每日配置同步 $(date '+%Y-%m-%d %H:%M:%S')\"\n   - git push\n\n3. GitHub 认证：远程 URL 已配置好带 token 的格式，直接 push 即可\n\n4. Memory 和用户画像从文件读取：cat ~/.hermes/memories/MEMORY.md 和 cat ~/.hermes/memories/USER.md，然后写入 memory.md 文件。格式：\n   ```\n   # Memory\n   ## Agent 记忆\n   (MEMORY.md 内容)\n   ## 用户画像\n   (USER.md 内容)\n   ```\n\n5. 完成后报告同步状态：文件数、变更数、是否有错误。\n\n6. 交付方式：将同步结果摘要作为最终响应输出。",
       "skills": [],
       "skill": null,
       "model": null,
@@ -98,15 +98,15 @@
       "schedule_display": "0 6 * * *",
       "repeat": {
         "times": null,
-        "completed": 130
+        "completed": 131
       },
       "enabled": true,
       "state": "scheduled",
       "paused_at": null,
       "paused_reason": null,
       "created_at": "2026-07-23T16:23:12.507597+08:00",
-      "next_run_at": "2026-12-01T06:00:00+08:00",
-      "last_run_at": "2026-11-29T06:02:35.047058+08:00",
+      "next_run_at": "2026-12-02T06:00:00+08:00",
+      "last_run_at": "2026-11-30T06:04:26.506882+08:00",
       "last_status": "ok",
       "last_error": null,
       "last_delivery_error": null,
@@ -121,7 +121,7 @@
     },
     {
       "id": "74ef71cb73f4",
-      "name": "OpenRouter\u6a21\u578b\u8c03\u7528\u91cf\u65e5\u62a5",
+      "name": "OpenRouter模型调用量日报",
       "prompt": "",
       "skills": [],
       "skill": null,
@@ -141,15 +141,15 @@
       "schedule_display": "5 8 * * *",
       "repeat": {
         "times": null,
-        "completed": 32
+        "completed": 33
       },
       "enabled": true,
       "state": "scheduled",
       "paused_at": null,
       "paused_reason": null,
       "created_at": "2026-10-30T21:46:26.766076+08:00",
-      "next_run_at": "2026-11-30T08:05:00+08:00",
-      "last_run_at": "2026-11-29T08:05:23.886849+08:00",
+      "next_run_at": "2026-12-01T08:05:00+08:00",
+      "last_run_at": "2026-11-30T08:05:38.883291+08:00",
       "last_status": "ok",
       "last_error": null,
       "last_delivery_error": null,
@@ -166,5 +166,5 @@
       "fire_claim": null
     }
   ],
-  "updated_at": "2026-11-30T06:00:57.407469+08:00"
+  "updated_at": "2026-12-01T06:00:22.430126+08:00"
 }
