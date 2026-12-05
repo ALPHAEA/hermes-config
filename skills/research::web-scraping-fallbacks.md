@@ -37,7 +37,12 @@ curl -s -m 60 "https://r.jina.ai/https://TARGET-SITE/path" -o /tmp/page.md
 - HF Space `lmarena-ai/arena-leaderboard` is stale (CSVs stop 2025-08) and its app.py just iframes the origin — never useful for current data. The static Space URL `lmarena-ai-arena-leaderboard.static.hf.space` also just iframes `lmarena.ai/leaderboard` (cross-origin, unreadable).
 - **Parsing LMArena webdev markdown+html (verified 2026-10-21)**: markdown rows are TWO lines each — a rank line `"<rank> <rank_spread>"` then a score line `"<spread> <ELO>+<ci>/-<ci> <votes>$<price> <ctx>"`. The FIRST number of the score line is rank spread, NOT the rank — pair names from the html JSON-LD ItemList by position, and FILTER OUT the BreadcrumbList entries (`"Leaderboard"`, `"Code"`, `"WebDev"` also carry position/name fields and pollute the ranking). Total-votes figure (`903,893 votes`) and data timestamp (`2026-10-19` date strings) are extractable from the html via regex.
 
-## TechCrunch specifics (verified 2026-11-14)
+## TechCrunch specifics (verified 2026-11-14, updated 2026-12-05)
+- **2026-12-05: curl of the RSS feed can hit Cloudflare ("Attention Required", ~4.5KB shell) — but `browser_navigate` to the SAME feed URL works.** The XML renders as page text; DOM `<item>` selectors return nothing (browser doesn't parse it as XML), so extract via `browser_console` regex on `document.body.textContent`:
+  ```javascript
+  (() => { const txt = document.body.textContent; const items = txt.split('<item>').slice(1,14); return items.map(it=>{ const t=(it.match(/<title>([\s\S]*?)<\/title>/)||[])[1]||''; const d=(it.match(/<pubDate>([\s\S]*?)<\/pubDate>/)||[])[1]||''; const desc=((it.match(/<description><!\[CDATA\[([\s\S]*?)\]\]><\/description>/)||[])[1]||'').replace(/<[^>]+>/g,'').replace(/\s+/g,' ').trim().substring(0,300); return d+' || '+t+' || '+desc; }).join('\n'); })()
+  ```
+  The feed's pubDate (absolute UTC) + CDATA description are usually enough for a news digest — no need to open individual articles. Re-confirmed: `h3 a` hrefs scraped from the category listing page 404 even for brand-fresh articles; only `?p=<postID>` (from `<guid>`) works for full text.
 - **Canonical date/slug URLs 404 on direct fetch**: the URLs TechCrunch itself links to (e.g. `https://techcrunch.com/2026-11-13/some-article/`) return "Page not found" when fetched with curl OR browser_navigate, even with a browser UA. Don't guess slug URLs and don't loop on clicks from the category page.
 - **Working form: post-ID URL `https://techcrunch.com/?p=NNNNN`.** Get IDs + full metadata from the RSS feed in ONE curl call — this replaces the browser listing scrape entirely:
   ```bash
