@@ -43,14 +43,26 @@ curl -s -m 60 "https://r.jina.ai/https://TARGET-SITE/path" -o /tmp/page.md
   (() => { const txt = document.body.textContent; const items = txt.split('<item>').slice(1,14); return items.map(it=>{ const t=(it.match(/<title>([\s\S]*?)<\/title>/)||[])[1]||''; const d=(it.match(/<pubDate>([\s\S]*?)<\/pubDate>/)||[])[1]||''; const desc=((it.match(/<description><!\[CDATA\[([\s\S]*?)\]\]><\/description>/)||[])[1]||'').replace(/<[^>]+>/g,'').replace(/\s+/g,' ').trim().substring(0,300); return d+' || '+t+' || '+desc; }).join('\n'); })()
   ```
   The feed's pubDate (absolute UTC) + CDATA description are usually enough for a news digest — no need to open individual articles. Re-confirmed: `h3 a` hrefs scraped from the category listing page 404 even for brand-fresh articles; only `?p=<postID>` (from `<guid>`) works for full text.
-- **Canonical date/slug URLs 404 on direct fetch**: the URLs TechCrunch itself links to (e.g. `https://techcrunch.com/2026-11-13/some-article/`) return "Page not found" when fetched with curl OR browser_navigate, even with a browser UA. Don't guess slug URLs and don't loop on clicks from the category page.
-- **Working form: post-ID URL `https://techcrunch.com/?p=NNNNN`.** Get IDs + full metadata from the RSS feed in ONE curl call — this replaces the browser listing scrape entirely:
+- **Canonical date/slug URLs 404 on full-page navigation but WORK via same-origin fetch (updated 2026-12-06)**: `browser_navigate` or curl to `https://techcrunch.com/2026/11/13/some-article/` returns "Page not found" — but running `fetch()` on that same URL from a browser tab already on techcrunch.com returns the FULL article HTML. This is the fastest path: navigate once to the category listing, then batch-fetch article bodies via `browser_console`:
+  ```javascript
+  Promise.all(URLS.map(u=>fetch(u).then(r=>r.text()).then(t=>{
+    const d=new DOMParser().parseFromString(t,'text/html');
+    const ps=d.querySelectorAll('article p, .entry-content p');
+    const time=d.querySelector('time');
+    return '### '+u+'\nTIME: '+(time?time.textContent:'?')+'\n'+
+      Array.from(ps).slice(0,6).map(p=>p.textContent.trim()).filter(x=>x.length>60).join('\n');
+  }))).then(a=>a.join('\n\n'))
+  ```
+  Get the real article URLs from the listing page first: `Array.from(document.querySelectorAll('a')).map(a=>a.href).filter(h=>/2026\/12/.test(h))` (adjust the date regex). Note the listing hrefs use `/2026/12/05/slug/` format.
+- **browser_click on TechCrunch listing links often does NOT navigate** (page URL unchanged, no error) — verified 2026-12-06. Don't retry clicks; go straight to the same-origin fetch pattern above, or the RSS+`?p=` curl flow below.
+- **Working form for curl: post-ID URL `https://techcrunch.com/?p=NNNNN`** (slug URLs 404 via curl even though same-origin browser fetch of them works — see above). Get IDs + full metadata from the RSS feed in ONE curl call — this replaces the browser listing scrape entirely when you want a curl-only pipeline:
   ```bash
   curl -sL "https://techcrunch.com/category/artificial-intelligence/feed/"
   ```
   Each `<item>` provides: `<title>`, `<link>` (the 404-ing canonical URL — ignore), `<guid>https://techcrunch.com/?p=NNNNN</guid>` (USE THIS), `<pubDate>` (exact UTC timestamp — better than relative "4 hours ago"), `<description>` (1-sentence summary, often enough to skip fetching the article), `<category>` tags, `<dc:creator>`.
 - Full article text: `curl -sL -A "Mozilla/5.0" "https://techcrunch.com/?p=NNNNN"` then regex-extract `<p>` tags with Python; keep paragraphs >80 chars, skip ones containing "AM PST"/"PM PST" (byline/timestamp noise). 4-6 paragraphs per article is plenty for a 2-3 sentence digest item.
 - The Verge (`https://www.theverge.com/ai-artificial-intelligence`) loads fine in browser with inline summaries + timestamps on the listing page; its article URLs work normally — no special handling needed.
+- **Hacker News front page (`https://news.ycombinator.com/`) is a reliable no-block source** (verified 2026-12-06): the default snapshot already shows rank, title, domain, points, age, and comment counts — no console JS needed. Two uses: (1) cross-validation — a story that's HN #1 with 500+ points confirms it's a genuinely major event; (2) catching product launches tech media under-covers (e.g. Mistral Vibe launch, 300 points, found only via HN). Follow the item link domain (e.g. `mistral.ai/products/vibe/`) to get product-page detail.
 
 ## Technique 2: recover tables from embedded JSON-LD / Next.js flight data
 Rendered HTML (from jina or the site itself) often embeds the full dataset even when visible text extraction fails:
