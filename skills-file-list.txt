@@ -26,6 +26,7 @@ research::arena-leaderboard-scraping.md
 research::bing-news-search.md
 research::cron-news-report.md
 research::llm-weekly-digest.md
+research::lmarena-leaderboard-parquet.md
 research::news-gathering-via-browser.md
 research::web-scraping-fallbacks.md
 research::zhihu-article-fetch.md

@@ -1,6 +1,6 @@
 # Skills 统计
 
-总技能数: 53
+总技能数: 54
 分类数: 22
 
 | 分类 | 数量 |
@@ -19,7 +19,7 @@
 | ocr | 2 |
 | productivity | 1 |
 | red-teaming | 1 |
-| research | 7 |
+| research | 8 |
 | self-improving-agent-pro-plus-new | 1 |
 | software-development | 3 |
 | superpowers | 14 |

@@ -1,6 +1,6 @@
 # Hermes Agent 配置快照
 
-> 生成时间: 2026-12-15 06:02:17
+> 生成时间: 2026-12-16 06:01:38
 > 包含: 模型配置、工具集、Skills、Memory、Cron 任务
 
 ---
@@ -37,7 +37,7 @@
 
 ## 三、所有已安装 Skills
 
-- **总技能数:** 53
+- **总技能数:** 54
 - **分类数:** 22
 
 ### agently-mail (1)
@@ -92,11 +92,12 @@
 ### red-teaming (1)
 - godmode
 
-### research (7)
+### research (8)
 - arena-leaderboard-scraping
 - bing-news-search
 - cron-news-report
 - llm-weekly-digest
+- lmarena-leaderboard-parquet
 - news-gathering-via-browser
 - web-scraping-fallbacks
 - zhihu-article-fetch
@@ -146,6 +147,6 @@
 ## 五、系统信息
 
 - **Config 文件:** 370 行
-- **Skills 总数:** 53 个 (22 分类)
+- **Skills 总数:** 54 个 (22 分类)
 - **Cron 任务数:** 4 个
-- **同步日期:** 2026-12-15
+- **同步日期:** 2026-12-16
