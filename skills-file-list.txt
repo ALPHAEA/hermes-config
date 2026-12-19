@@ -22,6 +22,7 @@ ocr::english-pdf-wrong-ocr.md
 ocr::math-pdf-wrong-ocr.md
 productivity::linear.md
 red-teaming::godmode.md
+research::ai-news-daily-digest.md
 research::arena-leaderboard-scraping.md
 research::bing-news-search.md
 research::cron-news-report.md
