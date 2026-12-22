@@ -73,6 +73,21 @@ Key points: (a) build a *missing* list first (`stat -c%s < 1000`) so retries onl
 
 `sync-nutstore.py up` with a backlog of attachments can exceed 300s (foreground timeout). Run it via `terminal(background=true, notify_on_complete=true)` and `process wait` instead of blocking foreground.
 
+## TechCrunch (techcrunch.com)
+
+Verified 2026-12-22 (from datacenter IP, used for daily AI news cron):
+
+1. **Article pages return 404 to datacenter IPs** — both `curl` and `browser_navigate` on `https://techcrunch.com/YYYY/MM/DD/<slug>/` land on "Page not found", even though the URL is correct (grabbed live from the category page). The **category listing page** (`/category/artificial-intelligence/`) still loads fine in the browser with headlines, authors, and "N hours ago" timestamps.
+2. **RSS feed is also useless**: `/category/artificial-intelligence/feed/` returns a ~4.5KB shell with 0 `<item>` entries.
+3. **Working path = WordPress REST API** (plain curl, any browser-ish UA):
+   ```bash
+   curl -sL -A "Mozilla/5.0" "https://techcrunch.com/wp-json/wp/v2/posts?per_page=10&orderby=date"
+   # Single article by slug:
+   curl -sL -A "Mozilla/5.0" "https://techcrunch.com/wp-json/wp/v2/posts?slug=<article-slug>"
+   ```
+   Each post has `title.rendered`, `date_gmt`, `link`, and `content.rendered` = **FULL article HTML**. Strip tags + unescape, take the first ~600 chars as summary. Pagination via `&offset=N` works but rate-limits occasionally — add `time.sleep(1)` between calls and retry on empty/invalid JSON.
+4. Generalizable lesson: for WordPress-based news sites, when article HTML is blocked/dead, try `/wp-json/wp/v2/posts` before giving up.
+
 ## Site index
 
 - Feishu wiki docs: see MEMORY (virtual-scroll + blob image recipe) — move here when it needs expansion.
